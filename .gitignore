@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 config/env.sh
+config/simulator.env
 config/*local*
 config/benches.local.yml
 credentials*

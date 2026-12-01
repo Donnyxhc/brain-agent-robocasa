@@ -3,12 +3,14 @@
   "source_branch": "feat/hexashell_with_vla",
   "source_commit": "f7c64299d4fb47363b5772c6d10027bfd1292b24",
   "monitor_gate_sha256": "5122c5ba2bb46d39346c566f9cdd987f95c9e0e54699520e5bf764acebe43aea",
+  "deployment_evidence": "docs/runtime-environment.md",
   "history": "Independent root commit; no source repository history imported",
   "export_changes": [
     "Replace the private VLA endpoint with localhost and its machine path with a repository-relative default; existing environment overrides remain supported",
     "Include the standalone Monitor gate required by the runtime adapter",
     "Use a placeholder planner model in the configuration example",
-    "Add export documentation, local configuration example, ignore rules and an offline test selection excluding dashboard and RoboDojo-only integration cases"
+    "Add export documentation, local configuration examples, ignore rules and an offline test selection excluding dashboard and RoboDojo-only integration cases",
+    "Document inspected environments, model and asset sources, and unresolved deployment provenance without changing the execution algorithm"
   ],
   "excluded": [
     "Credentials and machine-specific configuration",
