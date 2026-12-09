@@ -4,6 +4,9 @@ Audit date: 2026-12-01. This document contains deployment metadata only. It does
 not bundle credentials, internal addresses, machine-specific paths, or experiment
 results. No simulation episodes or paid inference calls were run for this audit.
 
+Release update: 2026-12-09. Team confirmations below supplement the original
+2026-12-01 inspection; they are not newly collected server-side evidence.
+
 ## Evidence levels
 
 - **Saved-run evidence:** selected episode settings, a Monitor event, the saved
@@ -13,6 +16,8 @@ results. No simulation episodes or paid inference calls were run for this audit.
   inspected on the audit date. These observations are not a historical freeze.
 - **Reference configuration:** versions in the upstream setup files or external
   model/service documentation. These are not automatically the evaluated setup.
+- **Team confirmation:** information supplied by the submitting team, explicitly
+  distinguished from direct inspection of the evaluation deployment.
 - **Pending:** a fact that cannot yet be linked to the evaluated deployment.
 
 ## Host and Python environments
@@ -147,8 +152,12 @@ the license as Apache-2.0.
 | `model-00003-of-00003.safetensors` | 116,305,608 | `5859c4408351a0b894c6175cf6f7a41e5e431637517a1d45587ad94f03d29cac` |
 
 These are cached download ETags, not newly computed checksums of the weight
-shards. Crucially, a local checkpoint inventory does not establish which files
-the remote evaluation service actually loaded. Its deployed revision remains pending.
+shards. A local checkpoint inventory alone does not establish which files the
+remote evaluation service actually loaded. The submitting team subsequently
+confirmed that evaluation used revision
+`3a6d0293bfa90759d34a7fc48c2c62413cd7bcf4` without weight changes. This resolves
+the reported checkpoint identity, but an independently inspected server manifest
+and file hashes remain unavailable.
 
 The checkpoint includes custom Transformers code, tokenizer files and action
 normalization configuration. Its model card specifies a reference stack of Python
@@ -185,10 +194,12 @@ version `hexashell-gripper-v2-staged`.
 The adapter defaults to Monitor reasoning `medium`, `max_tokens=4096`, a
 90-second request timeout and two retries, subject to `HEXA_MONITOR_*` overrides.
 These latter values are code defaults, not fully recovered per-run effective
-settings. Provider identity and immutable model-version mapping are still needed
-for a complete service specification. API keys and private endpoints belong in
-local configuration only. This exported implementation has no local distilled
-Monitor checkpoint requirement.
+settings. The submitting team identified [Wangsu](https://www.wangsu.com/) as the
+planner API relay. The upstream model provider and immutable model-version
+mapping are not independently verified; Monitor-specific deployment details
+still need confirmation. The public website is not an API base URL. API keys
+and private endpoints belong in local configuration only. This exported
+implementation has no local distilled Monitor checkpoint requirement.
 
 ## Handoff checklist
 
@@ -196,8 +207,9 @@ Ask the service/environment owner for the following deployment artifacts:
 
 1. The exact XR1 server source commit plus local patch, or container image digest;
    its launch command and matching Policy protobuf/schema release.
-2. The checkpoint loaded during evaluation: model repository and revision, file
-   hashes, processor/normalization configuration, and any weight/code changes.
+2. Server-side evidence supporting the team's confirmed evaluation checkpoint
+   revision and unchanged weights: file hashes, processor/normalization
+   configuration, and any model-code changes.
 3. The XR1 server's GPU, driver, Python, PyTorch/CUDA/cuDNN, FlashAttention or eager
    backend, package lock, and batching/action-history configuration.
 4. A historical environment/source snapshot confirming the simulator imports,

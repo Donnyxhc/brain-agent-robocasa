@@ -1,8 +1,14 @@
-# RoboCasa Agent Core
+# Brain Agent for RoboCasa365
 
 Core implementation of our HexaShell-based RoboCasa agent: a language-model
 planner, geometric primitives, local VLA execution, visual Monitor checkpoints,
-and explicit object-location memory. This branch is a standalone source snapshot.
+and explicit object-location memory. This repository is a standalone code export,
+separate from the private manuscript and experiment archives.
+
+- Paper: [arXiv:2612.12633](https://arxiv.org/abs/2612.12633)
+- Upstream framework: [HexaShell](https://github.com/HexaFuture/HexaShell)
+- Base policy: Xiaomi-Robotics-1-RoboCasa365, with unchanged weights as
+  confirmed by the submitting team; see the pinned checkpoint below.
 
 ## Execution flow
 
@@ -49,7 +55,7 @@ asset bundles are excluded. No source-repository Git history is imported.
 | --- | --- | --- |
 | RoboCasa365 and robosuite | Public source repositories plus the kitchen asset download below | Code revisions on the inspected machine are recorded below; the asset bundle has no frozen checksum manifest yet |
 | SAM3 | [Source](https://github.com/facebookresearch/sam3), [weights](https://huggingface.co/facebook/sam3); `sam3.pt` | Source revision and the running service's checkpoint SHA-256 have been recovered |
-| XR1 RoboCasa365 VLA | [XiaomiRobotics/Xiaomi-Robotics-1-RoboCasa365](https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-RoboCasa365); complete checkpoint, model/processor code, tokenizer and normalization configuration | A local snapshot is identified; its association with the evaluation service is still pending confirmation |
+| XR1 RoboCasa365 VLA | [XiaomiRobotics/Xiaomi-Robotics-1-RoboCasa365](https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-RoboCasa365); complete checkpoint, model/processor code, tokenizer and normalization configuration | The submitting team confirmed revision `3a6d0293bfa90759d34a7fc48c2c62413cd7bcf4` and unchanged weights; an independently inspected server deployment manifest is not yet available |
 | XR1 Policy v2 service | Service implementation plus matching `proto/policy_pb2.py` | External prerequisite; this repository contains the client, not the server |
 | Planner and visual Monitor | Image-capable model API, streaming Responses/tool support, credentials | Sampled saved records identify `gpt-6-astra` through Responses; provider-specific endpoint/access must be configured |
 
@@ -93,8 +99,8 @@ EGL-capable NVIDIA drivers and OpenGL/EGL libraries are prerequisites. Install
 ### 1. Agent environment
 
 ```bash
-git clone --branch core-code --single-branch https://github.com/Donnyxhc/brain-agent-paper.git brain-agent-core
-cd brain-agent-core
+git clone https://github.com/Donnyxhc/brain-agent-robocasa.git
+cd brain-agent-robocasa
 export AGENT_ROOT="$PWD"
 python3.11 -m venv .venvs/hexashell
 .venvs/hexashell/bin/python -m pip install -r requirements.txt
@@ -184,8 +190,9 @@ approximately **10.1 GB**. To obtain that identified snapshot:
 
 Download the complete repository: model code, processor, tokenizer, index and
 normalization configuration are needed along with the weights. This download
-does not start an inference service, and the snapshot's connection to the
-evaluation server has not yet been confirmed.
+does not start an inference service. The submitting team confirmed that the
+evaluation service used this revision without weight changes. That confirmation
+is distinct from an independently inspected server deployment manifest.
 
 Obtain the matching Policy v2 server package/image, launch instructions and
 `proto/policy_pb2.py` from the service owner. Set `RLDX_POLICY_ROOT` to the
@@ -218,6 +225,11 @@ and Responses; the adapter's default Monitor reasoning effort is `medium`.
 These are recorded API identifiers/settings, not a guarantee that an arbitrary
 provider exposes the same model or accepts the same reasoning value. Adjust the
 configuration to the service actually provisioned.
+
+The submitting team identified [Wangsu](https://www.wangsu.com/) as the API
+relay used for the planner. This names the relay, not a verified upstream model
+provider or immutable model revision. Actual API endpoints and credentials must
+remain in private local configuration; the website above is not an API base URL.
 
 Start SAM3 in a separate terminal from the same checkout:
 
@@ -255,7 +267,7 @@ example is a placeholder, not a server automatically started by the agent.
 | Priority | Missing evidence or artifact |
 | --- | --- |
 | Required for service deployment | Policy v2 server source/image, exact launch command, matching protocol release and operational settings |
-| Required for identifying the evaluated VLA | Server-side proof of the loaded model revision/hashes and any model/processor/normalization changes; the recovered local snapshot alone is insufficient |
+| Required for independently verifying the evaluated VLA | Server-side deployment manifest and file hashes supporting the team's confirmed revision and unchanged weights; processor/normalization configuration |
 | Required for the remote environment record | Actual XR1 server GPU/driver, Python, PyTorch CUDA build, attention backend and dependency/container lock |
 | Required for exact historical replay | Contemporaneous package/environment capture, simulator source/local-change snapshot and asset manifest or immutable archive |
 | Useful provenance completion | SAM3's original model-download revision; its checkpoint SHA-256 and source commit are already known |
