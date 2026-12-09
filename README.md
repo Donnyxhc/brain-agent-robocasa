@@ -1,10 +1,12 @@
-# Brain Agent for RoboCasa365
+# JIYI-OGH: Observation-Guided Hybrid
 
-Core implementation of our HexaShell-based RoboCasa agent: a language-model
-planner, geometric primitives, local VLA execution, visual Monitor checkpoints,
-and explicit object-location memory. This repository is a standalone code export,
-separate from the private manuscript and experiment archives.
+JIYI-OGH (Observation-Guided Hybrid) is our HexaShell-based RoboCasa365 agent,
+combining a language-model planner, geometric primitives, local VLA execution,
+visual Monitor checkpoints, and explicit object-location memory. This repository
+is a standalone code export, separate from the private manuscript and experiment
+archives.
 
+- Code: [Donnyxhc/Observation-Guided-Hybrid](https://github.com/Donnyxhc/Observation-Guided-Hybrid)
 - Paper: [arXiv:2612.12633](https://arxiv.org/abs/2612.12633)
 - Upstream framework: [HexaShell](https://github.com/HexaFuture/HexaShell)
 - Base policy: Xiaomi-Robotics-1-RoboCasa365, with unchanged weights as
@@ -39,8 +41,10 @@ checkpoints, budgets, and control handoffs.
 | `config/`, `scripts/` | Configuration examples, RoboCasa dependency pins and compatibility patches |
 | `tests/` | Offline regression checks and fake simulator helpers |
 
-The shared HexaShell package is retained to preserve its internal imports. This
-snapshot packages the RoboCasa prompts and skills; other simulator deployments
+The inherited Python package name `hexashell`, command entry points and
+`HEXASHELL_*` configuration variables are retained for upstream compatibility;
+they are not the JIYI-OGH project or repository name. This snapshot packages the
+RoboCasa prompts and skills; other simulator deployments
 are not set up here. Small URDF/mesh-derived robot geometry files are source
 dependencies, not policy checkpoints.
 
@@ -99,8 +103,8 @@ EGL-capable NVIDIA drivers and OpenGL/EGL libraries are prerequisites. Install
 ### 1. Agent environment
 
 ```bash
-git clone https://github.com/Donnyxhc/brain-agent-robocasa.git
-cd brain-agent-robocasa
+git clone https://github.com/Donnyxhc/Observation-Guided-Hybrid.git
+cd Observation-Guided-Hybrid
 export AGENT_ROOT="$PWD"
 python3.11 -m venv .venvs/hexashell
 .venvs/hexashell/bin/python -m pip install -r requirements.txt
@@ -298,5 +302,5 @@ See `SOURCE_VERSION.json` for source revisions and the small export-only changes
 The original HexaShell `LICENSE`, `NOTICE`, and `THIRD_PARTY_VERSIONS.md` are
 preserved. References in those upstream documents to omitted scripts, prompts,
 or submodules describe the original distribution; they do not imply that those
-artifacts are bundled in this branch. The Monitor evidence recorder is supplied
+artifacts are bundled in this repository. The Monitor evidence recorder is supplied
 alongside the project-specific adapter; see `monitor/README.md` for its provenance.

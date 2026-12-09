@@ -1,4 +1,4 @@
-# Runtime environment and resource evidence
+# JIYI-OGH runtime environment and resource evidence
 
 Audit date: 2026-12-01. This document contains deployment metadata only. It does
 not bundle credentials, internal addresses, machine-specific paths, or experiment
